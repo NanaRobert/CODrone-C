@@ -30,8 +30,6 @@ Robust evaluation of UAV-oriented object detection (UAV-OOD) should go beyond cl
 
 ### 📥 Dataset Downloads
 
-> **⚠️ Notice:** Due to the massive scale of the benchmark, some corruption subsets of CODrone-C are currently syncing to our cloud servers. The links below are permanent and will automatically reflect the latest uploads.
-
 * **Google Drive:**  [Click Here to Access](https://drive.google.com/drive/folders/1r-fv2tbjeJhyVO8VOUyqgoN_DX7p1jhm?usp=sharing)
 * **Baidu Netdisk:**  [Click Here to Access](https://pan.baidu.com/s/13lJYwz2tFu7dXIij1wpgQQ?pwd=jum6) (jum6)
 
