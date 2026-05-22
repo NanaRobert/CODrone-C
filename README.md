@@ -5,7 +5,7 @@
   </p>
   <p align="center">
         <a href="./Appendix.pdf"><img src='https://img.shields.io/badge/Paper-Supplementary_Material-red?logo=adobeacrobatreader' alt='Supplementary PDF'></a>
-        <a href='#-the-benchmark-suite--real-world-subset'><img src='https://img.shields.io/badge/Dataset-Available_(Syncing)-brightgreen?logo=databricks' alt='Dataset'></a>
+        <a href='#-the-benchmark-suite--real-world-subset'><img src='https://img.shields.io/badge/Dataset-Available-brightgreen?logo=databricks' alt='Dataset'></a>
         <a href='https://2026.acmmm.org/'><img src='https://img.shields.io/badge/Status-Submitted_to_ACM_MM_2026-blue?logo=acm' alt='ACM MM 2026'></a>
   </p>
 </p>
