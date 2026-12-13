@@ -1,89 +1,62 @@
-<p align="center">
-  <h1 align="center"> 🌧️🎯 Beyond Clean Data: An Open, Comprehensive Benchmark for Robustness Evaluation in UAV-Oriented Object Detection</h1>
-  <p align="center">
-    <strong>Ao Gong</strong> · <strong>Chenlin Fu</strong> · <strong>Hao Yu</strong> · <strong>Yingying Zhu</strong>
-  </p>
-  <p align="center">
-        <a href="./Appendix.pdf"><img src='https://img.shields.io/badge/Paper-Supplementary_Material-red?logo=adobeacrobatreader' alt='Supplementary PDF'></a>
-        <a href='#-the-benchmark-suite--real-world-subset'><img src='https://img.shields.io/badge/Dataset-Available-brightgreen?logo=databricks' alt='Dataset'></a>
-        <a href='https://2026.acmmm.org/'><img src='https://img.shields.io/badge/Status-Submitted_to_ACM_MM_2026-blue?logo=acm' alt='ACM MM 2026'></a>
-  </p>
-</p>
+# CODrone-C: A Condition-Aware Benchmark for Corruption Robustness Diagnosis in UAV-Based Oriented Object Detection
 
-> **🎉 News:** This repository is the official project page for our Dataset Track submission to **ACM Multimedia 2026**.
+**Ao Gong · Chenlin Fu · Hao Yu · Yingying Zhu**
 
-## 😊 TL;DR
+College of Computer Science and Software Engineering, Shenzhen University
 
-We introduce **CODrone-C** and **CODrone-C-L**, a comprehensive dual-benchmark suite featuring 17 decoupled stress tests explicitly parameterized to systematically evaluate the robustness of UAV-oriented object detectors.
+**Accepted at AAAI 2027 (Main Technical Track)**
 
-## 📖 Abstract
+## Overview
 
-Robust evaluation of UAV-oriented object detection (UAV-OOD) should go beyond clean imagery, as deployed systems routinely encounter adverse weather, motion-induced blur, and signal degradation. To bridge the gap between idealized training and physical deployment, we construct two robustness benchmarks, CODrone-C and CODrone-C-L, which subject oriented detectors to decoupled diagnostic stress tests under day and night conditions. CODrone-C spans 17 hazard types at five severities for exhaustive vulnerability diagnosis, while CODrone-C-L serves as a lightweight proxy for rapid model screening. A condition-specific Scene-Adaptive Modulation Protocol calibrates corruption intensities across illumination regimes to prevent non-physical artifacts. Extensive evaluations of nine state-of-the-art models uncover critical robustness insights, notably a severe day-night asymmetry where low-light conditions fundamentally amplify model vulnerability to unstructured noise. Furthermore, to validate the diagnostic fidelity of our benchmark, we curate Real-Adv135, a manually re-annotated real-world adverse evaluation subset. By demonstrating a strong semantic alignment between our synthetic stress tests and authentic operational failure modes via zero-shot transfer on Real-Adv135, we confirm the reliability of our diagnostic proxy. Ultimately, our dual-benchmark suite provides the community with a standardized tool to diagnose vulnerabilities and develop intrinsically resilient UAV-OOD models.
+CODrone-C is a condition-aware benchmark for controlled corruption robustness diagnosis in UAV-based oriented object detection (UAV-OOD). It builds on CODrone, preserves the original rotated-box annotations and day/night scene attributes, and uses Scene-Conditioned Calibration for Weather corruptions to suppress visually implausible nighttime artifacts.
 
-<div align="center">
-  <img src="figs/pipeline.png" width="900" alt="CODrone-C Construction Pipeline"/>
-</div>
+<p align="center">  <img src="figs/pipeline.png" width="100%" alt="CODrone-C benchmark overview"></p>
 
----
+## Benchmark suite
 
-## 📦 The Benchmark Suite & Real-World Subset
+| Evaluation set | Scope | Purpose | Approximate evaluation cost |
+| --- | --- | --- | --- |
+| **CODrone-C** | 255,170 corrupted images (3,002 source images × 17 corruption types × 5 severity levels) | Corruption- and severity-specific diagnosis | 160 GPU hours |
+| **CODrone-C-L** | 15,010 evaluation slots with a fixed assignment (seed 123) | Low-cost aggregate screening | 10 GPU hours |
 
-### 📥 Dataset Downloads
+The lightweight set is designed for aggregate screening, not as a substitute for the full benchmark when exact detector rankings or fine-grained diagnosis are needed. Each source image appears five times, and each of the 85 corruption–severity combinations occurs 176 or 177 times.
 
-* **Google Drive:**  [Click Here to Access](https://drive.google.com/drive/folders/1r-fv2tbjeJhyVO8VOUyqgoN_DX7p1jhm?usp=sharing)
-* **Baidu Netdisk:**  [Click Here to Access](https://pan.baidu.com/s/13lJYwz2tFu7dXIij1wpgQQ?pwd=jum6) (jum6)
+### Corruption space
 
----
+| Family | Corruption types |
+| --- | --- |
+| Weather | Snow, Frost, Fog, Spatter |
+| Blur | Defocus, Condensation, Vibration, Zoom |
+| Noise | Gaussian, Shot, Impulse, Speckle |
+| ISP & Transmission | Overexposure, Contrast, Pixelation, Compression, Saturation |
 
-Our project provides a complete ecosystem for UAV-OOD robustness evaluation, tailored for diverse diagnostic needs:
+## Evaluation and findings
 
-### CODrone-C
-The full variant encompasses **17 decoupled corruption types** across **5 severity levels**. It is designed for exhaustive vulnerability diagnosis, allowing researchers to isolate and pinpoint the specific architectural vulnerabilities of their detectors.
+We evaluate twelve representative detectors using Relative Corruption Error (RCE) and rank correlations. RCE measures the performance loss under corruption relative to the corresponding clean baseline. Our experiments show that aggregate scores can conceal corruption-specific differences, that CODrone-C-L captures broad RCE ranking trends at substantially lower cost, and that Noise and Blur exhibit different vulnerability shifts between the daytime and nighttime subsets. The day/night comparison uses the 13 parameter-matched non-Weather corruptions.
 
-### CODrone-C-L
-A rigorously quantified lightweight proxy of the full benchmark. It drastically reduces evaluation overhead while strictly preserving the performance ranking and diagnostic trends, serving as an efficient tool for rapid, holistic robustness screening.
+<p align="center">  <img src="figs/rank_correlation.png" width="100%" alt="Pairwise Spearman correlations across the 17 corruption types at AP50"></p>
 
-### Real-Adv135
-To strictly validate the diagnostic fidelity of our synthetic stress tests, we curated 135 severely degraded real-world images sourced from four established UAV datasets. All instances were meticulously re-annotated with precise rotated bounding box annotations.
+<p align="center">  <img src="figs/daynight.png" width="80%" alt="Night-minus-day RCE differences at AP50 for twelve detectors"></p>
 
-<div align="center">
-  <img src="figs/real_adv.png" width="900" alt="Real-Adv135 Annotation Comparison"/>
-</div>
+A qualitative visual comparison and a limited quantitative ranking experiment on HazyDet provide complementary evidence of real-world relevance. CODrone-C is a controlled diagnostic benchmark rather than a physical simulator of the UAV imaging process.
 
-### 📂 Directory Structure
+## Data, code and supplementary material
 
-```shell
-CODrone-C_Benchmark/
-├── CODrone-C/               # Full diagnostic variant (17 corruptions × 5 severity levels)
-│   ├── compression/         # Specific corruption types
-│   │   ├── 1/               # Severity levels (1 to 5)
-│   │   ├── 2/
-│   │   ├── 3/
-│   │   ├── 4/
-│   │   └── 5/
-│   ├── condensation/
-│   ├── contrast/
-│   ├── ...                  # (Remaining 14 corruption categories)
-│   └── zoom/
-├── CODrone-C-L/             # Lightweight proxy variant
-├── Real-Adv135/             # Real-world adverse evaluation subset
-│   ├── imgs/                # 135 severely degraded real-world images
-│   └── anns/                # Manually re-annotated precision RBox labels
-└── annotations/             # Original RBox TXT annotations for CODrone-C & CODrone-C-L
-```
+The release of benchmark images, annotations, generation scripts, evaluation resources, and the updated technical appendix is being prepared for the AAAI 2027 version. Download links and usage instructions will be added here after verification.
 
-### 📊 Comprehensive Benchmarking Results
-<div align="center">
-  <img src="figs/main_results.png" width="900" alt="Main Benchmark Results"/>
-  <img src="figs/rce_heatmap.png" width="900" alt="RCE Curves and Vulnerability Heatmap"/>
-</div>
+The benchmark uses source imagery and annotations from CODrone. Access to and redistribution of the data must comply with the applicable source dataset terms.
 
-### 👁️ Qualitative Visualizations of Diagnostic Stress
-<div align="center">
-  <img src="figs/vis.png" width="900" alt="17 Corruptions Visualized"/>
-</div>
+## Citation
 
-### 📄 Supplementary Material
-Due to the page limit of the ACM MM Dataset Track, all detailed hyperparameter settings, Scene-Adaptive Modulation parameters, complete AP75 evaluation tables, and Corruption-Augmented Training (CAT) results are provided in our Appendix.
+If you use CODrone-C or CODrone-C-L, please cite our paper:
 
-👉 **[Click here to view the Supplementary Material](./Appendix.pdf)**
+    @inproceedings{gong2027codronec,
+      title     = {{CODrone-C}: A Condition-Aware Benchmark for Corruption Robustness Diagnosis in UAV-Based Oriented Object Detection},
+      author    = {Gong, Ao and Fu, Chenlin and Yu, Hao and Zhu, Yingying},
+      booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+      year      = {2027}
+    }
+
+## Contact
+
+For questions about the benchmark, please use the repository's issue tracker or contact the authors.
